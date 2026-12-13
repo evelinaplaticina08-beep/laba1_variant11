@@ -10,8 +10,3 @@ Base::~Base()
 {
     std::cout << "Base: vyzvan destruktor." << std::endl;
 }
-
-void Base::menu_raboty()
-{
-    std::cout << "Funkcii raboty s etim obektom poka ne realizovany." << std::endl;
-}

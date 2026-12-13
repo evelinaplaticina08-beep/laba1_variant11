@@ -11,7 +11,7 @@ public:
 
     virtual std::string poluchit_tip() const = 0;
     virtual void pokazat() const = 0;
-    virtual void menu_raboty();
+    virtual void menu_raboty() = 0;
     virtual Base* kopirovat() const = 0;
 };
 

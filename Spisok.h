@@ -14,6 +14,8 @@ public:
     Spisok(const Spisok& drugoi);
     ~Spisok();
 
+    void dobavit_chislo(int chislo);
+
     std::string poluchit_tip() const override;
     void pokazat() const override;
     void menu_raboty() override;

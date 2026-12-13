@@ -28,8 +28,8 @@ int main()
         cout << "2. Udalit obekt" << endl;
         cout << "3. Pokazat vse obekty" << endl;
         cout << "4. Rabotat s obektom" << endl;
-        cout << "5. Sohranit v fail (poka ne realizovano)" << endl;
-        cout << "6. Zagruzit iz faila (poka ne realizovano)" << endl;
+        cout << "5. Sohranit v fail (budet v commit 3)" << endl;
+        cout << "6. Zagruzit iz faila (budet v commit 3)" << endl;
         cout << "0. Vyhod" << endl;
         cout << "Vash vybor: ";
 
@@ -47,6 +47,7 @@ int main()
             if (vybor == 1)
             {
                 int tip;
+                int kolichestvo;
 
                 cout << endl;
                 cout << "===== DOBAVLENIE OBEKTA =====" << endl;
@@ -56,17 +57,58 @@ int main()
                 cout << "Vash vybor: ";
                 cin >> tip;
 
+                cout << "Vvedite kolichestvo chisel: ";
+                cin >> kolichestvo;
+
+                if (kolichestvo < 0)
+                {
+                    throw OshibkaProgrammy("Oshibka: kolichestvo ne mozhet byt otricatelnym.");
+                }
+
                 if (tip == 1)
                 {
-                    keeper.dobavit(new Spisok());
+                    Spisok* spisok = new Spisok();
+
+                    for (int i = 0; i < kolichestvo; i++)
+                    {
+                        int chislo;
+                        cout << "Vvedite chislo #" << i << ": ";
+                        cin >> chislo;
+
+                        spisok->dobavit_chislo(chislo);
+                    }
+
+                    keeper.dobavit(spisok);
                 }
                 else if (tip == 2)
                 {
-                    keeper.dobavit(new Dek());
+                    Dek* dek = new Dek();
+
+                    for (int i = 0; i < kolichestvo; i++)
+                    {
+                        int chislo;
+                        cout << "Vvedite chislo #" << i << ": ";
+                        cin >> chislo;
+
+                        dek->dobavit_chislo_v_konec(chislo);
+                    }
+
+                    keeper.dobavit(dek);
                 }
                 else if (tip == 3)
                 {
-                    keeper.dobavit(new Stek());
+                    Stek* stek = new Stek();
+
+                    for (int i = 0; i < kolichestvo; i++)
+                    {
+                        int chislo;
+                        cout << "Vvedite chislo #" << i << ": ";
+                        cin >> chislo;
+
+                        stek->polozhit(chislo);
+                    }
+
+                    keeper.dobavit(stek);
                 }
                 else
                 {
@@ -95,11 +137,11 @@ int main()
             }
             else if (vybor == 5)
             {
-                cout << "Sohranenie budet realizovano v sleduyushchih versiyah." << endl;
+                cout << "Sohranenie v fail budet realizovano v commit 3." << endl;
             }
             else if (vybor == 6)
             {
-                cout << "Zagruzka budet realizovana v sleduyushchih versiyah." << endl;
+                cout << "Zagruzka iz faila budet realizovana v commit 3." << endl;
             }
             else if (vybor == 0)
             {

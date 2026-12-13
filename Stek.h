@@ -14,6 +14,8 @@ public:
     Stek(const Stek& drugoi);
     ~Stek();
 
+    void polozhit(int chislo);
+
     std::string poluchit_tip() const override;
     void pokazat() const override;
     void menu_raboty() override;

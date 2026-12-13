@@ -9,20 +9,24 @@ Keeper::Keeper()
 
 Keeper::~Keeper()
 {
+    ochistit();
+    std::cout << "Keeper: vyzvan destruktor." << std::endl;
+}
+
+void Keeper::ochistit()
+{
     for (Base* obekt : obekty)
     {
         delete obekt;
     }
 
     obekty.clear();
-
-    std::cout << "Keeper: vyzvan destruktor." << std::endl;
 }
 
 void Keeper::dobavit(Base* obekt)
 {
     obekty.push_back(obekt);
-    std::cout << "Obekt dobavlen v Keeper." << std::endl;
+    std::cout << "Obekt uspeshno dobavlen v Keeper." << std::endl;
 }
 
 void Keeper::udalit(int indeks)

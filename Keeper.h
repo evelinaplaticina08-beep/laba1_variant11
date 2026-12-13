@@ -17,6 +17,7 @@ public:
     void udalit(int indeks);
     void pokazat_vse() const;
     void rabotat_s_obektom(int indeks);
+    void ochistit();
 
     int razmer() const;
 };

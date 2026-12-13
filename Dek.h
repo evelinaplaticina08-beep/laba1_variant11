@@ -14,6 +14,8 @@ public:
     Dek(const Dek& drugoi);
     ~Dek();
 
+    void dobavit_chislo_v_konec(int chislo);
+
     std::string poluchit_tip() const override;
     void pokazat() const override;
     void menu_raboty() override;
